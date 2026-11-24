@@ -17,7 +17,7 @@ nav_order: 2
 
 1. H. Wu, 2027 CSTIC Tutorial, Shanghai, China, Mar. 2027.
 2. H. Wu, 2027 EDTM Short Course, Fukuoka, Japan, Mar. 2027.
-3. H. Wu, KAIST Open Class, Nov. 2026 (Invited by Prof. Kim)
+3. H. Wu, KAIST Open Class, Nov. 2026 (Invited by Prof. Kim).
 2. H. Wu, 2026 ENGE Conference, Jeju Island, Korea, Nov. 2026.
 2. H. Wu, 2026 第6届中国电子学会半导体青年学术会议, Nanjing, Jiangsu, China, Nov. 2026.
 2. H. Wu, 2026 IEEE ICSICT Conference, Hangzhou, China, Nov. 2026 (Track Chair)
