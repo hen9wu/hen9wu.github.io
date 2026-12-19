@@ -18,7 +18,7 @@ ninja.data = [{
           },
         },{id: "nav-research",
           title: "Research",
-          description: "Under construction.",
+          description: "Advanced CMOS Technologies and Three-Dimensional Integration",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
