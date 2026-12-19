@@ -1,70 +1,84 @@
 import { highlightSearchTerm } from "./highlight-search-term.js";
 
 document.addEventListener("DOMContentLoaded", function () {
-  // actual bibsearch logic
-  const filterItems = (searchTerm) => {
-    document.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
+  const input = document.getElementById("bibsearch");
+  const counter = document.getElementById("bibsearch-count");
+  if (!input || !counter) return;
 
-    // highlight-search-term
-    if (CSS.highlights) {
-      const nonMatchingElements = highlightSearchTerm({ search: searchTerm, selector: ".bibliography > li" });
-      if (nonMatchingElements == null) {
-        return;
-      }
-      nonMatchingElements.forEach((element) => {
-        element.classList.add("unloaded");
-      });
-    } else {
-      // Simply add unloaded class to all non-matching items if Browser does not support CSS highlights
-      document.querySelectorAll(".bibliography > li").forEach((element, index) => {
-        const text = element.innerText.toLowerCase();
-        if (text.indexOf(searchTerm) == -1) {
-          element.classList.add("unloaded");
-        }
-      });
+  const itemSelector = ".publications ol.bibliography > li";
+  const items = Array.from(document.querySelectorAll(itemSelector));
+  const groups = Array.from(document.querySelectorAll(".publications h2.bibliography")).map((heading) => {
+    const lists = [];
+    let sibling = heading.nextElementSibling;
+    while (sibling && sibling.tagName !== "H2") {
+      if (sibling.matches("ol.bibliography")) lists.push(sibling);
+      sibling = sibling.nextElementSibling;
     }
 
-    document.querySelectorAll("h2.bibliography").forEach(function (element) {
-      let iterator = element.nextElementSibling; // get next sibling element after h2, which can be h3 or ol
-      let hideFirstGroupingElement = true;
-      // iterate until next group element (h2), which is already selected by the querySelectorAll(-).forEach(-)
-      while (iterator && iterator.tagName !== "H2") {
-        if (iterator.tagName === "OL") {
-          const ol = iterator;
-          const unloadedSiblings = ol.querySelectorAll(":scope > li.unloaded");
-          const totalSiblings = ol.querySelectorAll(":scope > li");
+    const entries = lists.flatMap((list) => Array.from(list.querySelectorAll(":scope > li")));
+    const count = document.createElement("span");
+    count.className = "small";
+    heading.appendChild(count);
+    return { heading, lists, entries, count };
+  });
 
-          if (unloadedSiblings.length === totalSiblings.length) {
-            ol.previousElementSibling.classList.add("unloaded"); // Add the '.unloaded' class to the previous grouping element (e.g. year)
-            ol.classList.add("unloaded"); // Add the '.unloaded' class to the OL itself
-          } else {
-            hideFirstGroupingElement = false; // there is at least some visible entry, don't hide the first grouping element
-          }
-        }
-        iterator = iterator.nextElementSibling;
-      }
-      // Add unloaded class to first grouping element (e.g. year) if no item left in this group
-      if (hideFirstGroupingElement) {
-        element.classList.add("unloaded");
-      }
+  const paperLabel = (count) => (count === 1 ? "paper" : "papers");
+
+  const filterItems = (value) => {
+    const searchTerm = value.trim().toLowerCase();
+    const searching = searchTerm.length > 0;
+
+    // Match each publication once, regardless of how many fields contain the search term.
+    items.forEach((item) => {
+      const matches = !searching || item.textContent.toLowerCase().includes(searchTerm);
+      item.classList.toggle("unloaded", !matches);
+    });
+
+    // Keep the existing browser-native search highlighting where supported.
+    if (typeof CSS !== "undefined" && CSS.highlights) {
+      highlightSearchTerm({ search: searchTerm, selector: itemSelector });
+    }
+
+    const total = items.length;
+    const visible = items.filter((item) => !item.classList.contains("unloaded")).length;
+    counter.textContent = searching ? `${visible} of ${total} ${paperLabel(total)} found` : `${total} ${paperLabel(total)} in total`;
+
+    groups.forEach(({ heading, lists, entries, count }) => {
+      const groupTotal = entries.length;
+      const groupVisible = entries.filter((item) => !item.classList.contains("unloaded")).length;
+
+      count.textContent = searching
+        ? ` (${groupVisible} of ${groupTotal} ${paperLabel(groupTotal)})`
+        : ` (${groupTotal} ${paperLabel(groupTotal)})`;
+      heading.classList.toggle("unloaded", searching && groupVisible === 0);
+
+      lists.forEach((list) => {
+        const empty = !list.querySelector(":scope > li:not(.unloaded)");
+        list.classList.toggle("unloaded", searching && empty);
+      });
     });
   };
 
   const updateInputField = () => {
-    const hashValue = decodeURIComponent(window.location.hash.substring(1)); // Remove the '#' character
-    document.getElementById("bibsearch").value = hashValue;
-    filterItems(hashValue);
+    try {
+      input.value = decodeURIComponent(window.location.hash.substring(1));
+    } catch {
+      input.value = window.location.hash.substring(1);
+    }
+    filterItems(input.value);
   };
 
-  // Sensitive search. Only start searching if there's been no input for 300 ms
+  // Wait until the user pauses typing before filtering.
   let timeoutId;
-  document.getElementById("bibsearch").addEventListener("input", function () {
-    clearTimeout(timeoutId); // Clear the previous timeout
-    const searchTerm = this.value.toLowerCase();
-    timeoutId = setTimeout(filterItems(searchTerm), 300);
+  input.addEventListener("input", () => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => filterItems(input.value), 300);
   });
 
-  window.addEventListener("hashchange", updateInputField); // Update the filter when the hash changes
+  window.addEventListener("hashchange", () => {
+    clearTimeout(timeoutId);
+    updateInputField();
+  });
 
-  updateInputField(); // Update filter when page loads
+  updateInputField();
 });
