@@ -1,6 +1,6 @@
 ---
 layout: page
-title: News & Media
+title: Media
 permalink: /media/
 description: News and independent media coverage of research at the DTCO Device Lab, Peking University.
 nav: true
