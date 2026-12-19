@@ -56,11 +56,3 @@ nav_order: 2
 {% bibliography %}
 
 </div>
-
-<div class="publications" id="preprints">
-
-<h2>Preprints</h2>
-
-{% bibliography --file preprints %}
-
-</div>
