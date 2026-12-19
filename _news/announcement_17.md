@@ -1,6 +1,6 @@
 ---
 layout: post
-date: 2026-12-19 07:59:00-0400
+date: 2026-12-19 00:00:00 +0800
 title: 	The F3D FET concept gains attentions in the field
 inline: false
 related_posts: false

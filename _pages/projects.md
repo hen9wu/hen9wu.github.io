@@ -2,12 +2,23 @@
 layout: page
 title: Research
 permalink: /projects/
-description: Under construction.
+description: Advanced CMOS Technologies and Three-Dimensional Integration
 nav: true
 nav_order: 3
 display_categories: [work, fun]
 horizontal: false
 ---
+
+<div class="row mb-4">
+    <div class="col-12">
+        {% include figure.liquid 
+            path="assets/img/Research Scope.png"
+            class="img-fluid rounded"
+            alt="Research Overview"
+            loading="eager"
+            zoomable=true %}
+    </div>
+</div>
 
 <!-- pages/projects.md -->
 <div class="projects">
