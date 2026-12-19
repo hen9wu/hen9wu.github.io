@@ -131,6 +131,16 @@ ninja.data = [{
           description: "",
           section: "News",handler: () => {
               window.location.href = "/news/announcement_15/";
+            },},{id: "news-the-dtco-device-lab-gives-2-talks-in-iedm-2626",
+          title: 'The DTCO Device Lab Gives 2 Talks in IEDM 2626',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/announcement_16/";
+            },},{id: "news-the-f3d-fet-concept-gains-attentions-in-the-field",
+          title: 'The F3D FET concept gains attentions in the field',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/announcement_17/";
             },},{id: "projects-dtco",
           title: 'DTCO',
           description: "Design Technology Co-optimization is key in bleeding edge nodes",
