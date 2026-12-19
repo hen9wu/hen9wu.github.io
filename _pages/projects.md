@@ -2,11 +2,12 @@
 layout: page
 title: Research
 permalink: /projects/
-description: Advanced CMOS Technologies and Three-Dimensional Integration
+description: CMOS scaling, transistor architectures, and three-dimensional integration
 nav: true
 nav_order: 3
-display_categories: [work, fun]
+display_categories: [work]
 horizontal: false
+keywords: CMOS scaling, transistor architectures, nanosheet GAA, VFET, CFET, Flip FET, Flip 3D, DTCO, backside power delivery, Peking University
 ---
 
 <div class="row mb-4">
@@ -20,14 +21,19 @@ horizontal: false
     </div>
 </div>
 
-<!-- pages/projects.md -->
+## Research vision
+
+Semiconductor scaling requires more than shrinking individual transistors. At the DTCO Device Lab, we study how transistor architectures, process technologies, interconnects, and circuit design can evolve together. Our work spans device-level experiments and manufacturing-aware modeling through circuit and system evaluation, with a particular focus on dual-sided and three-dimensional integration.
+
+### Research directions
+
+Our five research directions connect fundamental device and process research with the practical requirements of integrated circuits.
+
+
 <div class="projects">
 {% if site.enable_project_categories and page.display_categories %}
   <!-- Display categorized projects -->
   {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
-    <h2 class="category">{{ category }}</h2>
-  </a>
   {% assign categorized_projects = site.projects | where: "category", category %}
   {% assign sorted_projects = categorized_projects | sort: "importance" %}
   <!-- Generate cards for each project -->

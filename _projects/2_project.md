@@ -1,31 +1,36 @@
 ---
 layout: page
-title: 3D Integration
-description: 3D integration enables the scaling beyond Moore's Law  
+title: Flip 3D Integration
+description: Dual-sided functional integration from transistors to chiplets.
 img: assets/img/3D_Integration.jpg
 importance: 2
 category: work
 giscus_comments: true
 ---
 
-**3D Integration for CMOS Logic Technology** is an advanced semiconductor packaging technique that enables the stacking of multiple layers of integrated circuits (ICs) vertically. This approach significantly enhances the performance and functionality of CMOS (Complementary Metal-Oxide-Semiconductor) logic devices while reducing the footprint and power consumption. By stacking chips in a 3D configuration, the distance between components is minimized, allowing for faster signal transmission and improved bandwidth. 
+**Flip 3D (F3D)** explores the wafer backside as a functional device and interconnect platform, rather than solely a surface for power delivery. It combines monolithic device integration on both sides of a wafer with heterogeneous stacking to enable new logic, memory, and power-management architectures.
 
-This technology is particularly beneficial in addressing the challenges of Moore's Law, enabling the continued miniaturization of devices without compromising performance. 3D integration also facilitates the integration of heterogeneous components, such as memory and logic, within a single package, enabling new applications in high-performance computing, mobile devices, and IoT systems. As the demand for faster, smaller, and more energy-efficient electronics continues to grow, 3D Integration is poised to play a crucial role in the future of CMOS logic technology.
+### Research focus
 
----
-<div class="row">
-    <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/3D_Integration.jpg" title="3D_integration" class="img-fluid rounded z-depth-1" %}
-    </div>
+- Monolithic integration of semiconductor devices and circuits on the wafer backside.
+- Dual-sided CMOS logic and logic–memory integration.
+- Backside integrated voltage regulators (IVRs) and on-chip power delivery.
+- Co-design of dual-sided bonding, vertical interconnections, and heterogeneous integration.
+
+<div class="row my-3">
+  <div class="col-12">
+    {% include figure.liquid path="assets/img/3D_Integration.jpg" alt="Three-dimensional integration from transistor stacking to stacked dies" title="Three-dimensional integration from transistor stacking to stacked dies" class="img-fluid rounded z-depth-1" %}
+  </div>
 </div>
-<div class="caption">
-   3D Integrations for Future's Computing Hardwares
-</div>
+<div class="caption">A vision for combining transistor-level integration with stacked logic and memory.</div>
 
-The figure showcases 3D Integration for CMOS logic technology with a focus on a stacked die architecture for advanced semiconductor systems. It visually represents the process of vertically stacking multiple layers of integrated circuits (ICs) to form a 3D package, a technique commonly used to enhance performance and reduce the footprint of devices.
+### Experimental milestones
 
-On the left side, a diagram shows a cross-sectional view of multiple stacked dies, each featuring different technologies such as Hybrid Bonding, MRAM, CMOS, and DRAM. These dies are stacked with fine pitch alignment and hybrid bonding to create a high-density, high-performance package. The lowest die contains FlipFET technology for logic and cache, while the higher layers incorporate memory and logic functionality.
+At IEDM 2026, our group and collaborators presented two experimental demonstrations:
 
-On the right side, a fictional 3D rendering of stacked semiconductor packages shows the physical representation of the dies, arranged like high-rise buildings in a city. The focus is on how each layer contributes to the overall system, demonstrating the compact nature of 3D integration, with numerous stacked layers representing diverse functionalities like memory, logic, and processing.
+- **Paper 6-6 (IEDM Highlight):** dual-sided CMOS with frontside silicon FinFETs and backside 2D FETs, through backside monolithic integration.
+- **Paper 12-4:** backside on-chip power delivery on FinFET technology incorporating metal-oxide TFTs and an integrated voltage regulator with an 8:1 conversion ratio.
 
-This illustration emphasizes how 3D integration enables advanced functionality in smaller form factors, supporting high-performance computing applications, and highlights the increasing complexity of modern semiconductor technology.
+These demonstrations establish initial device- and circuit-level feasibility. Further work addresses thermal budget, interconnect density, design methodology, and manufacturing integration.
+
+[Read the papers and related studies](/publications/) · [Media coverage](/media/)

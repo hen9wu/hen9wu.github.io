@@ -3,17 +3,18 @@
 # -----------------------------------------------------------------------------
 
 title: DTCO Device Lab, PKU # the website title (if blank, full name will be used instead)
+seo_title: 'Heng Wu | DTCO Device Lab, Peking University'
 first_name: Heng
 middle_name:
 last_name: Wu
 contact_note: >
   hengwu at pku.edu.cn
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+  Heng Wu and the DTCO Device Lab at Peking University research CMOS scaling, transistor architectures, Flip FET, Flip 3D integration, backside power and signal delivery, and design–technology co-optimization.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: portfolio-website of DTCO Device Group in PKU # add your own keywords or leave empty
+keywords: Heng Wu, Peking University, DTCO Device Lab, CMOS logic, nanosheet GAA, VFET, CFET, Flip FET, Flip 3D, dual-sided integration, backside power delivery, DTCO, semiconductor devices
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: logo.png # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -64,9 +65,9 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+og_image: 'https://hen9wu.github.io/assets/img/prof_pic3.jpg'
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
