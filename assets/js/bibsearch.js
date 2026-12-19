@@ -7,6 +7,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const itemSelector = ".publications ol.bibliography > li";
   const items = Array.from(document.querySelectorAll(itemSelector));
+  const preprintSection = document.getElementById("preprints");
+  const preprints = items.filter((item) => preprintSection && preprintSection.contains(item));
+  const papers = items.filter((item) => !preprints.includes(item));
   const groups = Array.from(document.querySelectorAll(".publications h2.bibliography")).map((heading) => {
     const lists = [];
     let sibling = heading.nextElementSibling;
@@ -19,10 +22,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const count = document.createElement("span");
     count.className = "small";
     heading.appendChild(count);
-    return { heading, lists, entries, count };
+    const isPreprint = preprintSection && preprintSection.contains(heading);
+    return { heading, lists, entries, count, isPreprint };
   });
 
-  const paperLabel = (count) => (count === 1 ? "paper" : "papers");
+  const itemLabel = (count, isPreprint) => (isPreprint ? (count === 1 ? "preprint" : "preprints") : count === 1 ? "paper" : "papers");
 
   const filterItems = (value) => {
     const searchTerm = value.trim().toLowerCase();
@@ -39,17 +43,29 @@ document.addEventListener("DOMContentLoaded", function () {
       highlightSearchTerm({ search: searchTerm, selector: itemSelector });
     }
 
-    const total = items.length;
-    const visible = items.filter((item) => !item.classList.contains("unloaded")).length;
-    counter.textContent = searching ? `${visible} of ${total} ${paperLabel(total)} found` : `${total} ${paperLabel(total)} in total`;
+    const countVisible = (entries) => entries.filter((item) => !item.classList.contains("unloaded")).length;
+    const total = papers.length;
+    const visible = countVisible(papers);
+    const totalPreprints = preprints.length;
+    const visiblePreprints = countVisible(preprints);
 
-    groups.forEach(({ heading, lists, entries, count }) => {
+    const paperCount = searching ? `${visible} of ${total} ${itemLabel(total, false)}` : `${total} ${itemLabel(total, false)}`;
+    const preprintCount = searching
+      ? `${visiblePreprints} of ${totalPreprints} ${itemLabel(totalPreprints, true)}`
+      : `${totalPreprints} ${itemLabel(totalPreprints, true)}`;
+    counter.textContent = totalPreprints
+      ? `${paperCount} · ${preprintCount}${searching ? " found" : " in total"}`
+      : `${paperCount}${searching ? " found" : " in total"}`;
+
+    if (preprintSection) preprintSection.classList.toggle("unloaded", searching && visiblePreprints === 0);
+
+    groups.forEach(({ heading, lists, entries, count, isPreprint }) => {
       const groupTotal = entries.length;
       const groupVisible = entries.filter((item) => !item.classList.contains("unloaded")).length;
 
       count.textContent = searching
-        ? ` (${groupVisible} of ${groupTotal} ${paperLabel(groupTotal)})`
-        : ` (${groupTotal} ${paperLabel(groupTotal)})`;
+        ? ` (${groupVisible} of ${groupTotal} ${itemLabel(groupTotal, isPreprint)})`
+        : ` (${groupTotal} ${itemLabel(groupTotal, isPreprint)})`;
       heading.classList.toggle("unloaded", searching && groupVisible === 0);
 
       lists.forEach((list) => {
