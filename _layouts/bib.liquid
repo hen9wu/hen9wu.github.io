@@ -3,7 +3,8 @@
 <div class="row">
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
-      {%- if entry.abbr -%}
+      {%- assign highlight_venue = entry.abbr | default: '' | strip | upcase -%}
+      {%- if highlight_venue == 'IEDM' or highlight_venue == 'VLSI' -%}
         {%- if site.data.venues[entry.abbr] -%}
           {% assign venue_style = null %}
           {% if site.data.venues[entry.abbr].color != blank %}
