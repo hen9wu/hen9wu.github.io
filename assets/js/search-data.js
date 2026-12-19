@@ -11,21 +11,21 @@ ninja.data = [{
     },
   },{id: "nav-publications",
           title: "Publications",
-          description: "publications by categories in reversed chronological order.",
+          description: "Patents, invited talks, conference papers, and journal articles by Heng Wu and the DTCO Device Lab.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
           },
         },{id: "nav-research",
           title: "Research",
-          description: "Advanced CMOS Technologies and Three-Dimensional Integration",
+          description: "CMOS scaling, transistor architectures, and three-dimensional integration",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
           },
         },{id: "nav-cv",
           title: "CV",
-          description: "",
+          description: "Academic and professional experience, honors, publications, and service.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
@@ -43,6 +43,13 @@ ninja.data = [{
           section: "Navigation",
           handler: () => {
             window.location.href = "/teaching/";
+          },
+        },{id: "nav-news-amp-media",
+          title: "News &amp; Media",
+          description: "News and independent media coverage of research at the DTCO Device Lab, Peking University.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/media/";
           },
         },{id: "nav-members",
           title: "Members",
@@ -141,29 +148,29 @@ ninja.data = [{
           description: "",
           section: "News",handler: () => {
               window.location.href = "/news/announcement_17/";
-            },},{id: "projects-dtco",
-          title: 'DTCO',
-          description: "Design Technology Co-optimization is key in bleeding edge nodes",
+            },},{id: "projects-design-technology-co-optimization-dtco",
+          title: 'Design–Technology Co-Optimization (DTCO)',
+          description: "Device-to-circuit optimization for scalable CMOS logic.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_project/";
-            },},{id: "projects-3d-integration",
-          title: '3D Integration',
-          description: "3D integration enables the scaling beyond Moore&#39;s Law",
+            },},{id: "projects-flip-3d-integration",
+          title: 'Flip 3D Integration',
+          description: "Dual-sided functional integration from transistors to chiplets.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/2_project/";
-            },},{id: "projects-novel-device",
-          title: 'Novel Device',
-          description: "Innovative Device to Drive IC further",
+            },},{id: "projects-transistor-architectures",
+          title: 'Transistor Architectures',
+          description: "Nanosheet GAA, vertical FETs, CFETs, and Flip FETs.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/3_project/";
-            },},{id: "projects-dualside-design",
-          title: 'Dualside Design',
-          description: "The circuit design innovations for both sides of wafer",
+            },},{id: "projects-backside-power-and-signal-delivery",
+          title: 'Backside Power and Signal Delivery',
+          description: "Dual-sided routing, power integrity, clock distribution, and circuit design.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/4_project/";
-            },},{id: "projects-beyond-moore",
-          title: 'Beyond Moore',
-          description: "Architecture Pathfinding to Identify Next-Gen Technology",
+            },},{id: "projects-process-technologies-and-integration",
+          title: 'Process Technologies and Integration',
+          description: "Manufacturing-aware process development and technology pathfinding.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/5_project/";
             },},{
