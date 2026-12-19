@@ -44,8 +44,8 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/teaching/";
           },
-        },{id: "nav-news-amp-media",
-          title: "News &amp; Media",
+        },{id: "nav-media",
+          title: "Media",
           description: "News and independent media coverage of research at the DTCO Device Lab, Peking University.",
           section: "Navigation",
           handler: () => {
