@@ -21,6 +21,9 @@ At IEDM 2026, the lab and its collaborators presented experimental work on dual-
 - **EEHerald** — [IEDM 2026 Unveils TSMC A14 and Emerging Transistor Technologies](https://www.eeherald.com/section/news/p1796284883661nwn2-iedm-2026-unveils-tsmc-a14-intel-germanium)
 - **PremLal Tech News** — [IEEE IEDM 2026: TSMC A14 Nanosheets, SK Hynix 176-Layer FeNAND & Intel Ge-CFETs Reshape AI Silicon](https://news.premlal.in/articles/ieee-iedm-2026-tsmc-a14-nanosheets-sk-hynix-176-layer-fenand-intel-ge-cfets-reshape-ai-silicon)
 - **EE Times China** — [【IEDM 2026专稿】IEEE Spectrum专访北京大学：让晶圆背面带来更多益处](https://www.eet-china.com/mp/a547528.html)
+- **Semiconductor Industry Observer / Digital Economy Observer** — [芯片背面，不仅仅是供电](https://www.szw.org.cn/20261218/71641.html) (Chinese-language republication of the IEEE Spectrum feature)
+- **X-Techcon** — [芯片背面，不仅仅是供电](https://m.x-techcon.com/article/219028.html) (additional Chinese-language republication)
+- **Peking University, School of Integrated Circuits** — [北京大学在晶圆双面三维集成取得重要进展](https://ic.pku.edu.cn/xwdt/373811f0356e49cd9cea8b5a99d023b4.htm) (official university coverage of both IEDM demonstrations)
 - **EE Times China** — [【IEDM 2026】最具新闻价值论文遴选17篇，中国大陆5篇](https://www.eet-china.com/mp/a545728.html)
 - **AOL (reprint of IEEE Spectrum)** — [AOL: The Backside of Future Chips Will Do More Than Deliver Power](https://www.aol.com/articles/backside-future-chips-more-deliver-192605000.html)
 
